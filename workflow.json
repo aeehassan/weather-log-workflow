@@ -1,0 +1,212 @@
+[
+  {
+    "updatedAt": "2026-11-29T18:52:11.015Z",
+    "createdAt": "2026-11-27T23:11:06.013Z",
+    "id": "fnqeEzeMEeLrP1ZC",
+    "name": "weather log",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 7
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          0,
+          0
+        ],
+        "id": "4954dde2-4662-4824-8116-1ed2c48973d5",
+        "name": "Every day at 8 AM"
+      },
+      {
+        "parameters": {
+          "url": "https://www.meteosource.com/api/v1/free/point",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "place_id",
+                "value": "kaduna"
+              },
+              {
+                "name": "sections",
+                "value": "current"
+              },
+              {
+                "name": "units",
+                "value": "metric"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": []
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          224,
+          0
+        ],
+        "id": "d2bd78f1-4dce-4412-82a9-cc142b68cf03",
+        "name": "Get Kaduna's weather",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "GzQl3jMJyKosRmOD",
+            "name": "Header Auth account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "3b0e9a51-1dcf-4cd5-9418-65125ee06777",
+                "name": "report",
+                "value": "=The temperature in Kaduna is {{ $json.current.temperature }}°C. It's currently {{ $json.current.summary.toLowerCase() }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          448,
+          0
+        ],
+        "id": "cceba7f3-9f0a-43f4-9aed-e2438a039ed4",
+        "name": "Add weather report"
+      },
+      {
+        "parameters": {
+          "dataTableId": {
+            "__rl": true,
+            "value": "J7K5i75AduZir0rw",
+            "mode": "list",
+            "cachedResultName": "Kaduna Weather Log",
+            "cachedResultUrl": "/projects/od2aMk8b7tbYi7j3/datatables/J7K5i75AduZir0rw"
+          },
+          "columns": {
+            "mappingMode": "autoMapInputData",
+            "value": {},
+            "matchingColumns": [
+              "report"
+            ],
+            "schema": [
+              {
+                "id": "report",
+                "displayName": "report",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "readOnly": false,
+                "removed": false
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.dataTable",
+        "typeVersion": 1.1,
+        "position": [
+          672,
+          0
+        ],
+        "id": "bffdc645-95f2-41ac-a5c3-9410436a1742",
+        "name": "Add report to table"
+      }
+    ],
+    "connections": {
+      "Every day at 8 AM": {
+        "main": [
+          [
+            {
+              "node": "Get Kaduna's weather",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Kaduna's weather": {
+        "main": [
+          [
+            {
+              "node": "Add weather report",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Add weather report": {
+        "main": [
+          [
+            {
+              "node": "Add report to table",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": null,
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "c6a0497b-a556-41ef-b38a-647169eb52d4",
+    "activeVersionId": null,
+    "versionCounter": 84,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-11-27T23:11:06.021Z",
+        "createdAt": "2026-11-27T23:11:06.021Z",
+        "role": "workflow:owner",
+        "workflowId": "fnqeEzeMEeLrP1ZC",
+        "projectId": "od2aMk8b7tbYi7j3",
+        "project": {
+          "updatedAt": "2026-11-27T11:41:20.006Z",
+          "createdAt": "2026-11-27T11:38:53.090Z",
+          "id": "od2aMk8b7tbYi7j3",
+          "name": "Abubakar Abdulkadir <aeexxhassan@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "3cf83fb1-a932-4b4f-8ef0-25770855c284"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
